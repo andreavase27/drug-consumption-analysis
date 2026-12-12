@@ -48,15 +48,18 @@ Which factors predict the use of each drug, and how does their importance vary a
 | EDA | Boxplots by trait, prevalence tables, phi correlations, multicollinearity (GVIF) |
 | Supervised | Logistic regression (inference), Random Forest, Naive Bayes; 10-fold CV; test-set AUC; Youden threshold |
 | Unsupervised | PCA (58% variance in 2 PCs), k-means (k=2 via silhouette), cluster profiling |
+| Calibration | Reliability curves, Brier score vs prevalence baseline, calibration intercept & slope |
 
 ## Repository Structure
 
 ```
+drug-consumption-analysis/
 ├── README.md
-├── analysis.R          # full pipeline: cleaning → EDA → supervised → unsupervised
-├── report.pdf          # complete written report
-├── slides.pdf          # presentation slides
-└── figures/            # key plots exported by the script
+├── analysis.R               # full pipeline: data cleaning → EDA → supervised → unsupervised
+├── calibration_extension.R  # extension: calibration analysis of the fitted models
+├── report.pdf               # full written report
+├── slides.pdf               # presentation slides
+└── figures/                 # plots exported by the scripts 
 ```
 
 ## How to Run
@@ -68,7 +71,17 @@ install.packages(c("car", "broom", "dplyr", "tidyr", "ggplot2", "caret",
                    "randomForest", "naivebayes", "pROC", "flextable", "cluster"))
 ```
 
-Download the [UCI Drug Consumption dataset](https://archive.ics.uci.edu/dataset/373/drug+consumption+quantified) as `drug_consumption.data` into the project root, then run `analysis.R` top to bottom. Figures are saved as PNG via `ggsave()`.
+1. Download the [UCI Drug Consumption dataset](https://archive.ics.uci.edu/dataset/373/drug+consumption+quantified) as `drug_consumption.data` into the project root.
+2. Run the main pipeline:
+   ```r
+   source("analysis.R")
+   ```
+3. Run the calibration extension (it reuses the models fitted in `analysis.R`):
+   ```r
+   source("calibration_extension.R")
+   ```
+
+Figures are saved as PNG via `ggsave()`.
 
 ## Limitations
 
