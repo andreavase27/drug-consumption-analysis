@@ -36,6 +36,10 @@ Which factors predict the use of each drug, and how does their importance vary a
 
 6. **A cautionary tale on sampling artifacts.** The "USA" country level is the strongest predictor in every model — but the sample is self-selected and country-imbalanced, so this is treated as a recruitment artifact, not a real effect. Adjusting for country also *reverses* the sign of the age effect (a confounding check verified with nested models).
 
+7. **Similar AUC does not mean trustworthy probabilities.** A calibration analysis on the test set (reliability curves, Brier score, calibration intercept and slope) shows that logistic regression is well calibrated for all three drugs (slope 0.85–1.07, intercept close to 0) and improves the Brier score by 16–26% over a prevalence-only baseline. Naive Bayes, despite a comparable AUC, produces overconfident probabilities (slope 0.31–0.51): for heroin its Brier score (0.120) is barely better than always predicting the prevalence (0.125). Discrimination and calibration answer different questions, and the second matters whenever predicted probabilities feed a decision.
+
+![Calibration curves on the test set](figures/fig_calibration.png)
+
 ## Methods at a Glance
 
 | Step | Techniques |
